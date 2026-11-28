@@ -21,7 +21,7 @@ case "$1" in
 			if [[ $minimaxPlacementStatus != "Success" ]]; then
 				echo "minimax is playing wrong!"
 				echo "currentBoard:"
-				echo $ActualBoard
+				cat $ActualBoard
 				exit 1
 			fi
         done
