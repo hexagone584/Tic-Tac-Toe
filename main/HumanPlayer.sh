@@ -1,7 +1,7 @@
 #!/bin/bash
+#Auxillary script that is called if the user selects themselves to be Menace's opponent
 case "$1" in
     "init")
-        # initialization
         clear
         printf -- "Trial Number,Who Won,Menace Starting,Number of Turns\n" > "$2"
         echo "Welcome to Tic-Tac-Toe!"

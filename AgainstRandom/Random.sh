@@ -1,5 +1,5 @@
 #!/bin/bash
-
+#Auxillary script that is called if the user selects a bot that plays randomly to be Menace's opponent
 case "$1" in
     "init")
         StatTable=$2

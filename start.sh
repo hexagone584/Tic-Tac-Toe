@@ -1,9 +1,10 @@
 #!/bin/bash
 wantsToQuit=0
 trials=1
-# $1 - The folder's name
+# $1 - The folder's name (or 'data' if you want to do statistics with it)
+# 		if you are doing 'data' then $2 will be the folder's name
 # $2 - if it's bot against bot, how many times?
-#checking the args
+# checking the args
 
 case $# in
 	1)
@@ -20,7 +21,6 @@ case $# in
 			echo "second arg: IF doing bot vs bot, how many (positive integer) trials"
 			exit 1
 		fi
-		
 	;;
 	2)
 		FindStatTable=$(find . -type d -name "$2")
@@ -46,13 +46,11 @@ case $# in
 esac
 
 
-#should be in HelperClasses
 MENACE=$(find ./HelperClasses -name "MENACE.java")
 WinVerify=$(find ./HelperClasses -name "WinVerify.java")
 Placement=$(find ./HelperClasses -name "Placement.java")
 PositionStorage=$(find ./HelperClasses -name "PositionStorage.csv")
 ActualBoard=$(find ./HelperClasses -name "board.txt")
-
 
 #compile so we don't have to keep recompiling when using just 'java'
 javac -d . $MENACE $WinVerify $Placement
@@ -63,7 +61,7 @@ Placement="Placement"
 #deletes the compiled files in case we need to abort the script
 trap "rm $MENACE.class; rm $WinVerify.class; rm $Placement.class; rm -f "MiniMaxBot.class"; exit 0" SIGINT 
 
-#you can choose who is player O
+#user can choose who is player O
 #Should be folder specific
 playerODirectory=$(find . -type d -name "$1")
 playerO=$(find $playerODirectory -name "*.sh")
@@ -72,7 +70,6 @@ StatTable=$(find $playerODirectory -name "stats.csv")
 
 $playerO "init" "$StatTable"
 
-#main logic
 while [[ "$wantsToQuit" -eq 0 ]]; do
 	turns=1
 	player="X"
@@ -100,7 +97,6 @@ while [[ "$wantsToQuit" -eq 0 ]]; do
 			fi
 			
 			menacePlacementStatus=$(java "$Placement" "$menacePlacement" "$player" "$ActualBoard")
-			#this shouldn't happen, but it's a safe guard
 			if [[ $menacePlacementStatus != "Success" ]]; then
 				echo "menace is playing wrong!"
 				echo "currentBoard:"
@@ -171,4 +167,4 @@ done
 rm $MENACE.class
 rm $WinVerify.class
 rm $Placement.class
-rm -f "MiniMaxBot.class" #minmax is different because it has a unique java file
+rm -f "MiniMaxBot.class" #minimax is different because calling it produces a new .class file

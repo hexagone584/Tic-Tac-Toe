@@ -1,5 +1,5 @@
 #!/bin/bash
-
+#Auxillary script that is called if the user selects minimax to be Menace's opponent
 case "$1" in
     "init")
         StatTable=$2
@@ -13,7 +13,6 @@ case "$1" in
         player=$4
 
         while [[ "$minimaxPlacementStatus" !=  "Success" ]]; do
-			#minimax
 			minimaxPlacement=$(java "MiniMaxBot" "$(cat $ActualBoard)")
 			minimaxPlacementStatus=$(java "$Placement" "$minimaxPlacement" "$player" "$ActualBoard")
 			if [[ $minimaxPlacementStatus != "Success" ]]; then
