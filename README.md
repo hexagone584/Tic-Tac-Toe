@@ -52,11 +52,11 @@ in order to read data, run this:
 - [X] make bot w/ reinforcement learning
 - [x] collect data for the bot
 
-### In the "Schedule" quadrant in my [[Media/Eisenhower%20Matrix.pdf|Eisenhower Matrix]]
+### In the "Schedule" quadrant in my [Eisenhower Matrix](Media/Eisenhower%20Matrix.pdf)
 - [X] make a java code that analyzes games
 
 ## Author
 Jackie Yang, https://github.com/hexagone584
 
 ## AI Disclosure
-[This minimax java file](AgainstMiniMax/MiniMaxBot.java) was developed by claude. it is not depended on by the rest of my hand-made java files. Its sole purpose is to be a formidible enemy that my bot can learn from
+[This minimax java file](AgainstMiniMax/MiniMaxBot.java) was developed by claude. it is not depended on by the rest of my hand-made java files. Its sole purpose is to be a formidible enemy that my bot can learn from, so this should count under the "dummy data" criteria
