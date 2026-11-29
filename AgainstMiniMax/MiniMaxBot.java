@@ -3,6 +3,8 @@ import java.util.Scanner;
 /**
  * Tic-tac-toe bot using minimax. Developed by Claude
  *
+ * NOTE: THIS IS NOT USED FOR MENACE.java IT IS SIMPLY A BOT THAT 
+ * 
  * Input:  a board string (first command-line argument, or stdin if none).
  *         9 cells read row by row, '-' = empty, e.g. "- - - - X - - - -".
  *         Newlines/extra whitespace and a leading "board" header word

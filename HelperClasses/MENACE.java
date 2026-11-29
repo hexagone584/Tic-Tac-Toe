@@ -3,11 +3,13 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class MENACE {
-    //returns the transformation that the 'board' will need to undergo to equate to comparison
-    //useful since we are ignoring transformed duplicates and we need to update beads accordingly
+    /**
+     * useful since we are ignoring transformed duplicates, but we need to update beads accordingly
+     * @param board - the current board position
+     * @param comparison - the board we will compare 'board' with.
+     * @return returns the transformation that the 'board' will need to undergo to equate to comparison
+     */
     public static int[] findTransformation(String board, String comparison) {
-        //format should be "1 2 3 4 5 6 7 8 9"
-        //we are going to compare all the rotations and reflections
         int[] normal = {0, 1, 2, 3, 4, 5, 6, 7, 8};
         int[] rotated90 = {6, 3, 0, 7, 4, 1, 8, 5, 2};
         int[] rotated180 = {8, 7, 6, 5, 4, 3, 2, 1, 0};
@@ -37,10 +39,18 @@ public class MENACE {
         return null;
     }
 
+    /**
+     * @param board - the current board position
+     * @param comparison - the board we will compare 'board' with.
+     * @return returns whether or not we found if the board is equal to the comparison
+     */
     public static boolean boardCheck(String board, String comparison) {
         return findTransformation(board, comparison) != null;
     }
-
+    /**
+     * @param fileName - file of menace's stored boards and the beads
+     * @return returns an arrayList of all the stored boards
+     */
     public static ArrayList<String> getBoards(String fileName) {
         ArrayList<String> csv = new ArrayList<>();
 
@@ -56,23 +66,26 @@ public class MENACE {
         return csv;
     }
 
-    //will return Line
+    /**
+     * this program recurses once. It finds whether or not a board exists. If it doesn't create a board
+     * then it calls itself to find its creation
+     * @param board - the csv file 
+     * @param currentBoard - the board we want to find
+     * @param fileName - the file we want to search through
+     * @return the csv line where the board is
+     */
     public static String findBoard(ArrayList<String> csv, String currentBoard, String fileName) {
-        //attempts to find the board
-        //boardLine will be the entire line
         String boardLine = null;
 
         int count = 0; //count needs to keep track so that i can store board_number
         for (String line : csv) {
             String[] splitLine = line.split(",");
-            //disregard the first line
             if (splitLine[0].equals("board_number")) {
                 count++;
                 continue;
             }
             count++;
 
-            //rebuilds the board from the csv file
             String comparisonBoard = "";
             for (int i = 1; i < 10; i++) {
                 comparisonBoard += splitLine[i];
@@ -119,25 +132,24 @@ public class MENACE {
         return findBoard(getBoards(fileName),currentBoard, fileName);
     }
 
-    //plays the game
     public static void main(String[] args) { //
         Random rand = new Random();
-        //makes menace build (menace plays first)
         //args[0] is the board given
         //args[1] is the mode menace should be running on
         //args[2] is the filepath for MenaceTable.csv
         //args[3] is the filepath for PositionStorage.csv
-        String currentBoard = args[0];  //board.txt is different than "- - - - - - - - -" needed
+        String currentBoard = args[0];
         String PositionStorage = args[2];
         String MenaceTable = args[3];
 
         String[] splitCurrentBoard = currentBoard.replace("board\n", "").split("\\s+"); // replace to get rid of 'board'
         currentBoard = String.join(" ", splitCurrentBoard);
 
-        //find which position menace played
-        //adjusts accordingly
+        
         switch (args[1]) {
-            case "learn": {  //probably give args[0] as the winning/losing board
+            //find which position menace played
+            //adjusts accordingly
+            case "learn": {  
                 int howManyBeadsToAdd = 0;
 
                 switch (WinVerify.check(currentBoard)) {
@@ -179,16 +191,15 @@ public class MENACE {
                         }
 
                         for (String board : boardMoves) {
-                            if (boardCheck(board.split(",")[0], comparisonBoard)) {  //boardMoves is a csv remember
+                            if (boardCheck(board.split(",")[0], comparisonBoard)) {
                                 String[] splitLine = line.split(",");
 
                                 for (int i = 0; i < splitLine.length; i++) {
-                                    if (Integer.parseInt(board.split(",")[1]) == i) {  //change value
+                                    if (Integer.parseInt(board.split(",")[1]) == i) {
                                         int result = Integer.parseInt(splitLine[i]) + howManyBeadsToAdd;
                                         splitLine[i] = Integer.toString(result);
                                     }
                                 }
-
 
                                 line = String.join(",", splitLine);
                                 break;
@@ -218,8 +229,7 @@ public class MENACE {
 
                 break;
             }
-            //restarts the PositionStorage.csv
-            case "start": { //intentionally fall through
+            case "start": {
                 try (PrintWriter out = new PrintWriter(new FileWriter(PositionStorage, false))) {
                     out.print("");
                 } catch (Exception e) {
@@ -296,7 +306,7 @@ public class MENACE {
                     }
                 }
 
-                int selection = rand.nextInt(1, beads + 1);  //it is exclusive
+                int selection = rand.nextInt(1, beads + 1);
                 int chosen = 0;
 
                 for (int i = 10; i < 19; i++) {
@@ -316,20 +326,6 @@ public class MENACE {
 
                 }
 
-                //builds the board
-                String outputBoard = "";
-                for (int i = 1; i < 10; i++) {
-                    if (i != chosen - 9) {
-                        outputBoard += boardLine.split(",")[i];
-                    } else {
-                        outputBoard += "X";
-                    }
-
-                    if (i != 9) {
-                        outputBoard += " ";
-                    }
-
-                }
                 //we need to print out the position where MENACE placed for our start.sh
                 System.out.println(transformation[chosen - 10] + 1);
             }

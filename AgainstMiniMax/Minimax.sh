@@ -6,7 +6,6 @@ case "$1" in
         printf -- "Trial Number,Who Won,Menace Starting,Number of Turns\n" > "$StatTable"
         echo "Menace vs Minimax"
 		javac -d . $(find . -name "MiniMaxBot.java")
-
         ;;
     "play")
         ActualBoard=$2
@@ -17,7 +16,6 @@ case "$1" in
 			#minimax
 			minimaxPlacement=$(java "MiniMaxBot" "$(cat $ActualBoard)")
 			minimaxPlacementStatus=$(java "$Placement" "$minimaxPlacement" "$player" "$ActualBoard")
-			#this shouldn't happen, but it's a safe guard
 			if [[ $minimaxPlacementStatus != "Success" ]]; then
 				echo "minimax is playing wrong!"
 				echo "currentBoard:"

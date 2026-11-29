@@ -1,33 +1,32 @@
-# Project Name
-
-A simple tic tac toe game that you can run in the terminal. Supports playing against AI
-
+# Tic-Tac-Toe
+A simple, terminal-based interactive tic-tac-toe game that you can play against a software version of [MENACE](https://en.wikipedia.org/wiki/Matchbox_Educable_Noughts_and_Crosses_Engine).
 ## The Problem
-
-I want to see how AI works underneath the hood, so I want to simulate a little algorithm that uses positive reinforcement. 
-
+When it comes to the word "AI," many people view this thing as a complicated topic, with millions of complicated lines and graphs and servers. While it can be the case for advanced AI, I wanted to showcase the origins of AI and how simple of an idea it could be.
 ## How It Works
-![System diagram](Diagram.png)
+![System diagram](Media/Diagram.png)
 
 ## Tech Stack
-
-- **Language:** Bash / Java
-- **Libraries/Commands:** piping, echo, cat, arrayList, BufferedReader, FileReader, Random
+- **Languages:** Bash / Java
+- **Libraries/Commands:**  
+	- printf: a modern and compatible version of echo (Bash)
+	- ArrayList: dynamic array useful for storing csv files (Java)
+	- FileReader: java's own file I/O (Java)
+	- Random: used for selecting menace's plays (Java)
+- storage: .csv and .txt files to store the board and menace's game states
+- APIs: N/A
 
 ## Setup
-Requires Java 17+
-Linux and MacOS can run fine, however for windows, you'll probably need WSL
+- Requires Java 17+
+- Must be able to run bash scripts
+	- Linux and MacOS can run fine, however for windows, you'll probably need WSL
 
-run this command to start it up
+To access the code run this:
 ```bash
 git clone https://github.com/hexagone584/Tic-Tac-Toe
 cd Tic-Tac-Toe
 ```
-you should be in the `Tic-Tac-Toe` directory
 
 ## Usage
-Run the bash script. there are three options:
-
 if you want to play against menace, run this:
 ```bash
 ./start.sh main
@@ -35,17 +34,28 @@ if you want to play against menace, run this:
 
 if you want menace to play against a bot that does random moves or a bot that never loses, run this:
 (replace `AgainstRandom` with `AgainstMiniMax`)
+(note: running this command will override data from previous games)
 ```bash
 ./start.sh AgainstRandom 500
 ```
 
+in order to read data, run this:
+(replace `AgainstRandom` with `AgainstMiniMax` or `main`)
+```bash
+./start.sh data AgainstRandom
+```
 ## Roadmap
 
 - [X] Build tic-tac-toe in bash
 - [X] pipe board into java to check for wins
 - [X] make bot w/ reinforcement learning
-- [ ] collect data for the bot
+- [x] collect data for the bot
+
+### In the "Schedule" quadrant in my [[Media/Eisenhower%20Matrix.pdf|Eisenhower Matrix]]
+- [X] make a java code that analyzes games
 
 ## Author
-
 Jackie Yang, https://github.com/hexagone584
+
+## AI Disclosure
+[[AgainstMiniMax/MiniMaxBot.java|This minimax java file]] was developed by claude. it is not depended on by the rest of my hand-made java files. Its sole purpose is to be a formidible enemy that my bot can learn from

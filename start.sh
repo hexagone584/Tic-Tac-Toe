@@ -119,7 +119,12 @@ while [[ "$wantsToQuit" -eq 0 ]]; do
 			"X" | "O" | "T")
 				if [[ "$playerODirectory" == "./main" ]]; then
 					cat "$ActualBoard"
-					echo $winner "Wins!"
+					if [[ "$winner" == "T" ]]; then
+						echo "Tie!"
+					else
+						echo $winner "Wins!"
+					fi
+					
 				fi
 				
 				printf "%d,%s,%s,%d\n" "$trials" "$winner" "$menaceStart" "$turns" >> "$StatTable"

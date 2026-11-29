@@ -12,7 +12,6 @@ case "$1" in
         player=$4
 
         while [[ "$placementSuccess" !=  "Success" ]]; do
-            #random bot
             randomPlacement=$(( $RANDOM % 9 + 1 ))
             placementSuccess=$(java "$Placement" "$randomPlacement" "$player" "$ActualBoard")
             if [[ "$placementSuccess" != "Success" ]]; then

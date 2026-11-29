@@ -9,7 +9,7 @@ import java.io.IOException;
 // L = Something's wrong and I have severely messed up
 
 class WinVerify {
-    //same thing as main, however it's for menace
+    //Same function as main, but this is able to be used by other java classes
     public static String check(String board) {
         String winner = "";
         String[] splitBoard = board.split(" ");
