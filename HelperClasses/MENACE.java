@@ -35,7 +35,7 @@ public class MENACE {
             }
         }
         return null;
-    } 
+    }
 
     public static boolean boardCheck(String board, String comparison) {
         return findTransformation(board, comparison) != null;
@@ -130,7 +130,7 @@ public class MENACE {
         String currentBoard = args[0];  //board.txt is different than "- - - - - - - - -" needed
         String PositionStorage = args[2];
         String MenaceTable = args[3];
-        
+
         String[] splitCurrentBoard = currentBoard.replace("board\n", "").split("\\s+"); // replace to get rid of 'board'
         currentBoard = String.join(" ", splitCurrentBoard);
 
@@ -201,7 +201,7 @@ public class MENACE {
                 } catch (Exception e) {
                     e.getMessage();
                 }
-                
+
                 if (!csvFile.isEmpty()) {
                     try (PrintWriter out = new PrintWriter(new FileWriter(MenaceTable, false))) {
                         for (int i = 0; i < csvFile.size(); i++) {
@@ -211,14 +211,11 @@ public class MENACE {
                                 out.print(csvFile.get(i));
                             }
                         }
-                        for (String line : csvFile) {
-                            
-                        }
                     } catch (Exception e) {
                         e.getMessage();
                     }
                 }
-                
+
                 break;
             }
             //restarts the PositionStorage.csv
@@ -232,7 +229,7 @@ public class MENACE {
             default: {
                 ArrayList<String> csv = getBoards(MenaceTable);
 
-                String[] boardLine = findBoard(csv, currentBoard, MenaceTable).split(",");
+                String boardLine = findBoard(csv, currentBoard, MenaceTable);
 
                 //we're gonna store which position menace plays.
                 //however, the menace table is not stored in a consistent transformation
@@ -242,30 +239,74 @@ public class MENACE {
                 // to the ACTUAL board transformation (see println at bottom)
                 String storedBoard = "";
                 for (int i = 1; i < 10; i++) {
-                    storedBoard += boardLine[i];
+                    storedBoard += boardLine.split(",")[i];
                     if (i != 9) {
                         storedBoard += " ";
                     }
                 }
-                
+
                 int[] transformation = findTransformation(currentBoard, storedBoard.toString());
 
 
                 int beads = 0;
                 for (int i = 10; i < 19; i++) {
-                    beads += Integer.parseInt(boardLine[i]);
+                    beads += Integer.parseInt(boardLine.split(",")[i]);
                 }
+
+                //no more beads to select. You have a bot that can't play essentially, so we have to readd beads.
+                if (beads == 0) {
+                    ArrayList<String> csvFile = new ArrayList<>();
+                    try (BufferedReader br = new BufferedReader(new FileReader(MenaceTable))) {
+                        String line = "";
+                        while ((line = br.readLine()) != null) {
+                            if (line.split(",")[0].equals("board_number")) {
+                                csvFile.add(line);
+                            } else {
+                                if (line.equals(boardLine)) {
+                                    String[] splitLine = line.split(",");
+                                    for (int i = 10; i < splitLine.length; i++) {
+                                        if (!splitLine[i - 9].equals("-")) {
+                                            continue;
+                                        }
+                                        splitLine[i] = "3";
+                                        beads += 3;
+                                    }
+
+                                    line = String.join(",", splitLine);
+                                    boardLine = line;
+                                }
+                                csvFile.add(line);
+                            }
+                        }
+                    } catch (Exception e) {
+
+                    }
+                    if (!csvFile.isEmpty()) {
+                        try (PrintWriter out = new PrintWriter(new FileWriter(MenaceTable, false))) {
+                            for (int i = 0; i < csvFile.size(); i++) {
+                                if (i != csvFile.size() - 1) {
+                                    out.println(csvFile.get(i));
+                                } else {
+                                    out.print(csvFile.get(i));
+                                }
+                            }
+                        } catch (Exception e) {
+                            e.getMessage();
+                        }
+                    }
+                }
+
                 int selection = rand.nextInt(1, beads + 1);  //it is exclusive
                 int chosen = 0;
 
                 for (int i = 10; i < 19; i++) {
-                    selection -= Integer.parseInt(boardLine[i]);
+                    selection -= Integer.parseInt(boardLine.split(",")[i]);
                     if (selection <= 0) {
                         chosen = i;
                         break;
                     }
                 }
-                                
+
                 //we need to store which bead was placed
                 try (PrintWriter out = new PrintWriter(new FileWriter(PositionStorage, true))) {
                     out.print(currentBoard);
@@ -279,7 +320,7 @@ public class MENACE {
                 String outputBoard = "";
                 for (int i = 1; i < 10; i++) {
                     if (i != chosen - 9) {
-                        outputBoard += boardLine[i];
+                        outputBoard += boardLine.split(",")[i];
                     } else {
                         outputBoard += "X";
                     }

@@ -1,4 +1,6 @@
-#deletes all data in menace table, refreshes board, and position storage
+#!/bin/bash
+# simple helper function that refreshes all .csv and .txt files
+# deletes all data in menace table, refreshes board, and position storage
 # will delete the data in menacetable IN your current directory
 # first argument just checks if you're conscious
 

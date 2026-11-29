@@ -15,7 +15,8 @@ I want to see how AI works underneath the hood, so I want to simulate a little a
 - **Libraries/Commands:** piping, echo, cat, arrayList, BufferedReader, FileReader, Random
 
 ## Setup
-Requires Java 14+
+Requires Java 17+
+Linux and MacOS can run fine, however for windows, you'll probably need WSL
 
 run this command to start it up
 ```bash

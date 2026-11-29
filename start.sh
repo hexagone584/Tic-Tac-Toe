@@ -5,22 +5,46 @@ trials=1
 # $2 - if it's bot against bot, how many times?
 #checking the args
 
-if [[ "$#" -gt 2 ]]; then
-	echo "wrong format!"
-	echo "first arg: folder name"
-	echo "second arg: IF doing bot vs bot, how many (positive integer) trials"
-	exit 1
-fi
+case $# in
+	1)
+		if [[ ! -n $(find . -type d -name "$1") ]]; then
+			echo "directory not found!"
+			echo "type in 'main' if YOU want to fight against Menace"
+			exit 1
+		fi 
+		
+		if [[ $(find . -type d -name "$1") == "./AgainstMiniMax" || $(find . -type d -name "$1") == "./AgainstRandom" ]]; then
+			echo "you're probably selecting bot vs bot."
+			echo "in that case, you've inputted the wrong number of arguments"
+			echo "first arg: folder name (ex: AgainstMiniMax)"
+			echo "second arg: IF doing bot vs bot, how many (positive integer) trials"
+			exit 1
+		fi
+		
+	;;
+	2)
+		FindStatTable=$(find . -type d -name "$2")
+		echo $FindStatTable
+		if [[ "$1" == "data" && -n $FindStatTable ]]; then
+			java ./HelperClasses/SimpleDataCalculator.java "$FindStatTable/stats.csv"
+			exit 0
+		fi
 
-if [[ ! -n $(find . -type d -name "$1") ]]; then
-	echo "directory not found!"
-	exit 1
-fi 
+		if [[ ! "$2" =~ ^[1-9][0-9]*$ ]]; then
+			echo "you're doing bot vs bot, how many (positive integer) trials do you want?"
+			echo "OR, if you're trying to find data,"
+			echo "first arg: 'data'"
+			echo "second arg: folder name (ex: AgainstMiniMax)"
+			exit 1
+		fi
+	;;
+	*)
+		echo "wrong format!"
+		echo "first arg: folder name (ex: AgainstMiniMax)"
+		echo "second arg: IF doing bot vs bot, how many (positive integer) trials"
+		exit 1
+esac
 
-if [[ ! "$2" =~ ^[0-9]+$ && "$#" -eq 2 ]]; then
-	echo "you're doing bot vs bot, how many (positive integer) trials do you want?"
-	exit 1
-fi 
 
 #should be in HelperClasses
 MENACE=$(find ./HelperClasses -name "MENACE.java")
@@ -45,8 +69,6 @@ playerODirectory=$(find . -type d -name "$1")
 playerO=$(find $playerODirectory -name "*.sh")
 MenaceTable=$(find $playerODirectory -name "MenaceTable.csv")
 StatTable=$(find $playerODirectory -name "stats.csv")
-# wc -l $(find $playerODirectory -name "stats.csv")
-# exit 0
 
 $playerO "init" "$StatTable"
 
@@ -82,7 +104,7 @@ while [[ "$wantsToQuit" -eq 0 ]]; do
 			if [[ $menacePlacementStatus != "Success" ]]; then
 				echo "menace is playing wrong!"
 				echo "currentBoard:"
-				echo $ActualBoard
+				cat $ActualBoard
 				exit 1
 			fi
 			player="O"
