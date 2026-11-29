@@ -45,6 +45,15 @@ in order to read data, run this:
 ```bash
 ./start.sh data AgainstRandom
 ```
+
+If you want to restart menace's learning table, do this:
+(replace `AgainstRandom` with `AgainstMiniMax` or `main`)
+```bash
+cd /AgainstRandom
+../HelperClasses/Permawipe.sh y
+cd ..
+```
+
 ## Roadmap
 
 - [X] Build tic-tac-toe in bash
