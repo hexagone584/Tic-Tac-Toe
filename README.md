@@ -34,6 +34,7 @@ if you want to play against menace, run this:
 
 if you want menace to play against a bot that does random moves or a bot that never loses, run this:
 (replace `AgainstRandom` with `AgainstMiniMax`)
+(if you want to do a custom positive integer amount of trials, replace `500` with your desired number)
 (note: running this command will override data from previous games)
 ```bash
 ./start.sh AgainstRandom 500
@@ -58,4 +59,4 @@ in order to read data, run this:
 Jackie Yang, https://github.com/hexagone584
 
 ## AI Disclosure
-[[AgainstMiniMax/MiniMaxBot.java|This minimax java file]] was developed by claude. it is not depended on by the rest of my hand-made java files. Its sole purpose is to be a formidible enemy that my bot can learn from
+[This minimax java file](AgainstMiniMax/MiniMaxBot.java) was developed by claude. it is not depended on by the rest of my hand-made java files. Its sole purpose is to be a formidible enemy that my bot can learn from
